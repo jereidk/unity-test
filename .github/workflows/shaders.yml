@@ -39,6 +39,12 @@ jobs:
       - name: Traer shaders de VolFx
         run: |
           git clone --depth 1 https://github.com/NullTale/VolFx.git /tmp/volfx
+          mv "/tmp/volfx/Samples~" /tmp/volfx/Samples 2>/dev/null || true
+          for r in AsciiFx DitherFx OldMovieFx FlowFx PixelationFx VhsFx; do
+            git clone --depth 1 https://github.com/NullTale/$r.git /tmp/$r
+            mkdir -p p/Assets/$r
+            rsync -a --include='*/' --include='*.shader' --include='*.hlsl' --include='*.cginc' --exclude='*' /tmp/$r/ p/Assets/$r/
+          done
           mkdir -p p/Assets/VolFx
           rsync -a --include='*/' --include='*.shader' --include='*.hlsl' --include='*.cginc' --exclude='*' /tmp/volfx/ p/Assets/VolFx/
           find p/Assets/VolFx -name '*.shader' | sed 's/^/VolFx: /'

@@ -70,4 +70,4 @@ TextMeshPro/Distance Field
 TextMeshPro/Mobile/Distance Field
 TextMeshPro/Sprite
 Universal Render Pipeline/2D/Sprite-Lit-Default
-Universal Render Pipeline/Particles/UnlitHidden/Vol/Vhs
+Hidden/Vol/Vhs
