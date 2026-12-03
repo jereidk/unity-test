@@ -18,6 +18,9 @@ public static class Build {
         Add(assets, "a", "Universal Render Pipeline/2D/Sprite-Lit-Default");
         Add(assets, "b", "Universal Render Pipeline/Particles/Unlit",
             "_COLORCOLOR_ON", "_EMISSION", "_SURFACE_TYPE_TRANSPARENT");
+        var want=new HashSet<string>(File.ReadAllLines("lista.txt"));
+        foreach(var g in AssetDatabase.FindAssets("t:Shader")){var q=AssetDatabase.GUIDToAssetPath(g);var sh=AssetDatabase.LoadAssetAtPath<Shader>(q);if(sh!=null&&want.Remove(sh.name)&&!assets.Contains(q))assets.Add(q);}
+        foreach(var w in want)Debug.LogWarning("Sin shader: "+w);
         AssetDatabase.SaveAssets();
 
         Directory.CreateDirectory("Out");
