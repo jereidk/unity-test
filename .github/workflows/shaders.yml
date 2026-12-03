@@ -1,0 +1,46 @@
+name: shaders
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  compilar:
+    runs-on: macos-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - id: cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: /Applications/Unity/Hub/Editor
+          key: unity-mac-android-6000.3.11f1
+      - name: Instalar Unity con Android
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          curl -fsSL https://public-cdn.cloud.unity3d.com/hub/prod/cli/install.sh | UNITY_CLI_CHANNEL=beta bash
+          "$HOME/.unity/bin/unity" install 6000.3.11f1 -m android --cm -y --accept-eula --non-interactive
+      - name: Guardar cache
+        if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: /Applications/Unity/Hub/Editor
+          key: unity-mac-android-6000.3.11f1
+      - name: Buscar Unity
+        id: unity
+        run: |
+          p=$(find /Applications/Unity/Hub/Editor -maxdepth 5 -path '*/Unity.app/Contents/MacOS/Unity' | head -1)
+          test -n "$p"
+          echo "editor-path=$p" >> "$GITHUB_OUTPUT"
+      - uses: yamachu/unity-cli-actions/activate-unity-license@e0f32f7e273329bbe99af5bf5809bf1056935556
+        with:
+          editor-path: ${{ steps.unity.outputs.editor-path }}
+          serial: no-se-usa
+          username: ${{ secrets.UNITY_EMAIL }}
+          password: ${{ secrets.UNITY_PASSWORD }}
+      - name: Compilar shaders
+        run: |
+          "${{ steps.unity.outputs.editor-path }}" -batchmode -nographics -quit \
+            -projectPath p -buildTarget Android -executeMethod Build.Run -logFile -
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: shaders-android
+          path: p/Out
