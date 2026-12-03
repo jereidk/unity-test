@@ -36,6 +36,29 @@ jobs:
           serial: no-se-usa
           username: ${{ secrets.UNITY_EMAIL }}
           password: ${{ secrets.UNITY_PASSWORD }}
+      - name: Traer shaders de VolFx
+        run: |
+          git clone --depth 1 https://github.com/NullTale/VolFx.git /tmp/volfx
+          mkdir -p p/Assets/VolFx
+          rsync -a --include='*/' --include='*.shader' --include='*.hlsl' --include='*.cginc' --exclude='*' /tmp/volfx/ p/Assets/VolFx/
+          find p/Assets/VolFx -name '*.shader' | sed 's/^/VolFx: /'
+      - name: Extraer shaders de TextMeshPro
+        run: |
+          "${{ steps.unity.outputs.editor-path }}" -batchmode -nographics -quit -projectPath p -buildTarget Android -logFile - | tail -3
+          python3 - <<'EOF'
+          import tarfile,glob,os
+          pk=glob.glob("p/Library/PackageCache/com.unity.ugui@*/Package Resources/TMP Essential Resources.unitypackage")
+          print("paquete TMP:",pk)
+          t=tarfile.open(pk[0],"r:gz"); n=0
+          for m in t.getmembers():
+              if m.name.endswith("/pathname"):
+                  ruta=t.extractfile(m).read().decode().split("\n")[0].strip()
+                  if ruta.endswith((".shader",".cginc",".hlsl")):
+                      d=os.path.dirname(m.name)
+                      os.makedirs(os.path.dirname("p/"+ruta),exist_ok=True)
+                      open("p/"+ruta,"wb").write(t.extractfile(d+"/asset").read()); n+=1
+          print("TMP extraidos:",n)
+          EOF
       - name: Compilar shaders
         run: |
           "${{ steps.unity.outputs.editor-path }}" -batchmode -nographics -quit \

@@ -2,11 +2,15 @@ Hidden/Core/FallbackError
 Hidden/Core/VrsVisualization
 Hidden/CoreSRP/CoreCopy
 Hidden/Light2D
+Hidden/Shader Graph/FallbackError
 Hidden/Shadow2DShadowGeometry
 Hidden/Shadow2DShadowSprite
 Hidden/Shadow2DUnshadowGeometry
 Hidden/Shadow2DUnshadowSprite
 Hidden/ShadowProjected2D
+Hidden/TerrainEngine/Details/UniversalPipeline/BillboardWavingDoublePass
+Hidden/TerrainEngine/Details/UniversalPipeline/Vertexlit
+Hidden/TerrainEngine/Details/UniversalPipeline/WavingDoublePass
 Hidden/Universal Render Pipeline/Bloom
 Hidden/Universal Render Pipeline/BokehDepthOfField
 Hidden/Universal Render Pipeline/CameraMotionBlur
@@ -34,8 +38,36 @@ Hidden/Universal/BlitHDROverlay
 Hidden/Universal/CoreBlit
 Hidden/Universal/CoreBlitColorAndDepth
 Hidden/Universal/HDRDebugView
+Hidden/Vol/ColorMap
+Hidden/Vol/Flow
+Hidden/Vol/Glitch
+Hidden/Vol/Outline
+Hidden/Vol/Pixelation
+Hidden/VolFx/Adjustments
+Hidden/VolFx/Ascii
+Hidden/VolFx/Blit
+Hidden/VolFx/Bloom
+Hidden/VolFx/Blur
+Hidden/VolFx/Chromatic
+Hidden/VolFx/Comics
+Hidden/VolFx/Dissolve
+Hidden/VolFx/Distort
+Hidden/VolFx/Dither
+Hidden/VolFx/Grain
+Hidden/VolFx/Grayscale
+Hidden/VolFx/Invert
+Hidden/VolFx/Jpeg
+Hidden/VolFx/Mask
+Hidden/VolFx/OldMovie
+Hidden/VolFx/Posterize
+Hidden/VolFx/Scanlines
+Hidden/VolFx/Sharpen
+Hidden/VolFx/Slice
+Hidden/VolFx/Warp
+Hidden/VolFx/Watercolor
+Shader Graphs/UI_SoftDialateSprite
 TextMeshPro/Distance Field
 TextMeshPro/Mobile/Distance Field
 TextMeshPro/Sprite
 Universal Render Pipeline/2D/Sprite-Lit-Default
-Universal Render Pipeline/Particles/Unlit
+Universal Render Pipeline/Particles/UnlitHidden/Vol/Vhs
