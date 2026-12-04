@@ -65,6 +65,8 @@ jobs:
                       open("p/"+ruta,"wb").write(t.extractfile(d+"/asset").read()); n+=1
           print("TMP extraidos:",n)
           EOF
+      - name: Stubs de efectos sin fuente
+        run: python3 p/gen_stubs.py
       - name: Compilar shaders
         run: |
           "${{ steps.unity.outputs.editor-path }}" -batchmode -nographics -quit \
